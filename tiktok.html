@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Storage — code TikTok</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    font: 16px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
+    background: #14131a; color: #e8e6f0;
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    padding: 2rem 1.5rem;
+  }
+  main { max-width: 40rem; width: 100%; text-align: center; }
+  h1 { font-size: 1.3rem; margin: 0 0 .5rem; }
+  h1.ok { color: #5fd39a; }
+  h1.ko { color: #ff6b6b; }
+  p { color: #a5a3b3; margin: 0 0 1.5rem; }
+  code {
+    display: block; word-break: break-all; text-align: left;
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 12px; padding: 1rem; font-size: 13px; line-height: 1.5;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #e8e6f0; user-select: all;
+  }
+  button {
+    font: inherit; font-weight: 600; margin-top: 1rem; padding: .7rem 1.4rem;
+    border-radius: 12px; border: 1px solid rgba(255,255,255,.16); cursor: pointer;
+    background: linear-gradient(160deg, #a78bfa, #7c5cf5); color: #fff;
+  }
+  button:hover { filter: brightness(1.1); }
+  .note { font-size: 13px; color: #6b6879; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="t">Lecture du code…</h1>
+  <p id="m"></p>
+  <div id="zone" hidden>
+    <code id="code"></code>
+    <button id="copier">Copier le code</button>
+  </div>
+  <p class="note" id="note" hidden>
+    Colle-le dans la conversation, ou dans le terminal :
+    <br><code style="display:inline-block;margin-top:.5rem;padding:.4rem .6rem">python oauth_tiktok.py --code LE_CODE</code>
+  </p>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get('code');
+  const erreur = p.get('error_description') || p.get('error');
+  const t = document.getElementById('t'), m = document.getElementById('m');
+
+  if (code) {
+    t.textContent = 'Code reçu';
+    t.className = 'ok';
+    m.textContent = "Il n'est valable que quelques minutes — utilise-le tout de suite.";
+    document.getElementById('code').textContent = code;
+    document.getElementById('zone').hidden = false;
+    document.getElementById('note').hidden = false;
+    document.getElementById('copier').onclick = function () {
+      navigator.clipboard.writeText(code).then(function () {
+        this.textContent = 'Copié';
+      }.bind(this), function () {
+        m.textContent = 'La copie automatique a échoué : sélectionne le code à la main.';
+      });
+    };
+  } else {
+    t.textContent = 'Aucun code';
+    t.className = 'ko';
+    m.textContent = erreur || "L'autorisation a probablement été refusée ou annulée.";
+  }
+</script>
+</main>
+</body>
+</html>
