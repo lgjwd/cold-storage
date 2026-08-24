@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Storage Stats</title>
+<style>
+  :root { color-scheme: dark; }
+  body {
+    font: 16px/1.7 system-ui, -apple-system, Segoe UI, sans-serif;
+    background: #14131a; color: #e8e6f0;
+    margin: 0; padding: 3rem 1.5rem;
+  }
+  main { max-width: 42rem; margin: 0 auto; }
+  h1 { font-size: 1.6rem; margin: 0 0 .4rem; }
+  .sub { color: #a5a3b3; margin: 0 0 2.5rem; }
+  h2 { font-size: 1.1rem; margin: 2.5rem 0 .6rem; }
+  p, li { color: #cfcddb; }
+  a { color: #a78bfa; }
+  ul { padding-left: 1.2rem; }
+  nav { display: flex; gap: 1rem; margin-top: 3rem; padding-top: 1.5rem;
+        border-top: 1px solid rgba(255,255,255,.1); }
+  footer { color: #6b6879; font-size: .85rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Cold Storage Stats</h1>
+  <p class="sub">A private analytics dashboard for a single creator.</p>
+
+  <p>
+    Cold Storage Stats is a personal tool. It reads the public statistics of
+    videos published by <strong>one creator — its own operator</strong> on
+    YouTube, Instagram and TikTok, and displays them together in a dashboard
+    that runs locally on that person's computer.
+  </p>
+  <p>
+    It is not a product, not a service offered to others, and has no users
+    besides its operator. Nothing it reads is published, resold or shared.
+  </p>
+
+  <h2>What it does</h2>
+  <ul>
+    <li>Reads view, like, comment and share counts of the operator's own videos,
+        through each platform's official API.</li>
+    <li>Stores those numbers in a local database on the operator's machine.</li>
+    <li>Shows them side by side so the operator can compare how the same video
+        performed on each platform.</li>
+  </ul>
+
+  <h2>What it does not do</h2>
+  <ul>
+    <li>It does not read anyone else's account.</li>
+    <li>It does not post, comment, message or interact on any platform.</li>
+    <li>It does not transmit data to any third party or remote server.</li>
+  </ul>
+
+  <nav>
+    <a href="terms.html">Terms of Service</a>
+    <a href="privacy.html">Privacy Policy</a>
+  </nav>
+  <footer>Contact: gaetan1106pro@gmail.com</footer>
+</main>
+</body>
+</html>
